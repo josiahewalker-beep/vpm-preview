@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- WEBSITE COPY, served at /LTDgame/ : this line keeps the game's files found with or without the closing slash. If it moves to another folder, change this path. -->
+<base href="/LTDgame/">
+<title>Love to Death — a Secret Detective Story</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game">
+  <div id="topbar">
+    <!-- the artist's menu bar (4 item slots + HINT square). Shown when topBarStyle is 'art'; the items sit over its slots -->
+    <div id="menubar">
+      <img id="mb-art" alt="" src="assets/ui-bar.webp" draggable="false">
+      <img id="mb-fp" alt="" src="assets/ui-fingerprint.webp" draggable="false">
+      <button id="mb-left" class="mb-hit" aria-label="Scroll items left"></button>
+      <button id="mb-right" class="mb-hit" aria-label="Scroll items right"></button>
+      <button id="mb-hint" class="mb-hit" aria-label="Hint"></button>
+    </div>
+    <button id="back" class="bar-btn" disabled>&#9664; BACK</button>
+    <button id="inv-left" class="bar-btn arrow hidden" aria-label="Scroll items left">&#9664;</button>
+    <div id="inv-view"><div id="inv-row"></div></div>
+    <button id="inv-right" class="bar-btn arrow hidden" aria-label="Scroll items right">&#9654;</button>
+    <button id="hint-btn" aria-label="Hint"><img alt="" src="assets/ui-hint.webp"><span>HINT</span></button>
+  </div>
+
+  <div id="art"><div id="scene"></div><canvas id="runcv" width="1280" height="720"></canvas><div id="artveil"></div></div>
+  <div id="letter"><div id="lt-sheet"><img id="lt-paper" alt="" src="assets/letter-paper.webp"><div id="lt-text"></div></div></div>
+  <div id="instr"><div id="in-card"></div><div id="in-text"></div></div>
+  <div id="finale-text"><div id="ft-block"><p id="ft-para"></p><div id="ft-last"><span id="ft-lead"></span><span id="ft-kid"></span></div><div id="ft-count"></div></div></div>
+  <div id="credits"></div>
+  <!-- the disclaimer page before the title: the blue lettering (assets/neon-text.js), a word flickering now and then -->
+  <div id="notice"><div id="nt-letters" role="img"></div><div id="nt-enter">ENTER MENU</div></div>
+  <div id="veil"></div>
+  <!-- the menu (top right corner): three lines; its one item opens the Controls page. Controls is for show (all greyed out); its foot has BACK and the dev mode switch -->
+  <button id="menu-btn" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  <div id="menu-drop"><button id="menu-controls">CONTROLS</button></div>
+  <div id="controls" role="dialog" aria-label="Controls">
+    <div class="ct-panel">
+      <div class="ct-title">CONTROLS</div>
+      <div class="ct-body" aria-disabled="true">
+        <div class="ct-row ct-head"><span>Keyboard</span><em>Key</em><em>Alt</em></div>
+        <div class="ct-row"><span>Move up</span><b>W</b><b>&uarr;</b></div>
+        <div class="ct-row"><span>Move down</span><b>S</b><b>&darr;</b></div>
+        <div class="ct-row"><span>Move left</span><b>A</b><b>&larr;</b></div>
+        <div class="ct-row"><span>Move right</span><b>D</b><b>&rarr;</b></div>
+        <div class="ct-row"><span>Interact</span><b>E</b><b>Enter</b></div>
+        <div class="ct-row"><span>Inventory</span><b>I</b><b>Tab</b></div>
+        <div class="ct-row"><span>Hint</span><b>H</b><b>&mdash;</b></div>
+        <div class="ct-row"><span>Pause</span><b>Esc</b><b>P</b></div>
+        <div class="ct-row ct-wide"><span>Mouse sensitivity</span><span class="ct-slider"><i></i></span></div>
+        <div class="ct-row ct-wide"><span>Invert Y axis</span><span class="ct-check"></span></div>
+        <div class="ct-stamp">NOT OPTIMIZED</div>
+      </div>
+      <div class="ct-foot"><button id="ct-back">BACK</button><button id="ct-dev">DEV MODE</button></div>
+    </div>
+  </div>
+
+  <div id="bottombar">
+    <div id="bb-text"></div>
+    <div id="bb-label"></div>
+  </div>
+  <!-- the credits: two small lines at the very bottom of the title screen (shown with CLICK TO START) -->
+  <div id="credit"><div>Game art by <b>Gabo Duran</b></div><div>Music composed by <b>Nancy Wilson</b></div></div>
+
+  <div id="tag"></div>
+  <div id="cursor">
+    <!-- crosshair: a plus sign with an open centre; the hot spot is the middle of the gap -->
+    <svg width="44" height="44" viewBox="0 0 44 44" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round">
+      <rect x="19.5" y="3" width="5" height="13"/><rect x="19.5" y="28" width="5" height="13"/>
+      <rect x="3" y="19.5" width="13" height="5"/><rect x="28" y="19.5" width="13" height="5"/>
+    </svg>
+    <img alt="">
+  </div>
+</div>
+
+<!-- plain scripts (no modules) so index.html also works when opened straight from disk -->
+<script src="config.js"></script>
+<script src="assets/layers.js"></script>
+<script src="hotspots.js"></script>
+<script src="dialogue.js"></script>
+<script src="assets/title-audio.js"></script>
+<script src="assets/ending-font.js"></script>
+<script src="assets/letter.js"></script>
+<script src="assets/vo.js"></script>
+<script src="assets/instr-font.js"></script>
+<script src="assets/run_animation/manifest.js"></script>
+<script src="assets/run_animation/run_animation.js"></script>
+<script src="assets/carrain.js"></script>
+<script src="assets/carrain-masks.js"></script>
+<script src="assets/credits-font.js"></script>
+<script src="assets/neon-text.js"></script>
+<script src="credits.js"></script>
+<script src="game.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>
